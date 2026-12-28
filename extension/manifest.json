@@ -5,7 +5,7 @@
   "description": "Iframe-aware login/card/TOTP autofill and WebAuthn passkey bridge for Coccinel via native messaging to pass-cli.",
   "permissions": ["nativeMessaging", "activeTab"],
   "background": {
-    "service_worker": "background.js"
+    "scripts": ["background.js"]
   },
   "content_scripts": [
     {
