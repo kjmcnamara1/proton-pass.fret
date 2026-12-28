@@ -1,0 +1,1 @@
+require("proton-pass").setup()

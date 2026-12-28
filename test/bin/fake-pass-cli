@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Mock pass-cli for automated plugin and native-host tests (no real secrets)."""
+import json
+import sys
+
+args = sys.argv[1:]
+
+if args[:2] == ["vault", "list"]:
+    print(json.dumps({
+        "vaults": [
+            {"name": "Personal", "vault_id": "v1", "share_id": "s1"},
+        ]
+    }))
+    sys.exit(0)
+
+if args[:2] == ["item", "list"]:
+    kind = None
+    if "--filter-type" in args:
+        kind = args[args.index("--filter-type") + 1]
+    show_secrets = "--show-secrets" in args
+    items = [
+        {
+            "id": "login-1",
+            "share_id": "s1",
+            "content": {
+                "title": "GitHub",
+                "content": {
+                    "Login": {
+                        "username": "octocat",
+                        "email": "octocat@example.test",
+                        "password": "correct-horse-battery-staple" if show_secrets else "",
+                        "urls": ["https://github.com/login"],
+                        "totp_uri": "otpauth://totp/GitHub:octocat?secret=JBSWY3DPEHPK3PXP",
+                    }
+                },
+            },
+        },
+        {
+            "id": "login-2",
+            "share_id": "s1",
+            "content": {
+                "title": "Example Sub",
+                "content": {
+                    "Login": {
+                        "username": "subuser",
+                        "password": "sub-password" if show_secrets else "",
+                        "urls": ["https://app.example.test/signin"],
+                    }
+                },
+            },
+        },
+        {
+            "id": "card-1",
+            "share_id": "s1",
+            "content": {
+                "title": "Main Visa",
+                "content": {
+                    "CreditCard": {
+                        "cardholder_name": "Jane Doe",
+                        "number": "4111 1111 1111 4242" if show_secrets else "****4242",
+                        "verification_number": "123" if show_secrets else "",
+                        "expiration_date": "2030-09",
+                    }
+                },
+            },
+        },
+        {
+            "id": "id-1",
+            "share_id": "s1",
+            "content": {
+                "title": "Home",
+                "content": {
+                    "Identity": {
+                        "first_name": "Jane",
+                        "last_name": "Doe",
+                        "email": "jane@example.test",
+                        "street_address": "123 Main St",
+                        "city": "Boston",
+                        "state_or_province": "MA",
+                        "zip_or_postal_code": "02101",
+                        "country_or_region": "US",
+                    }
+                },
+            },
+        },
+    ]
+    kind_map = {"login": "Login", "credit-card": "CreditCard", "identity": "Identity"}
+    if kind in kind_map:
+        variant = kind_map[kind]
+        items = [it for it in items if variant in it["content"]["content"]]
+    print(json.dumps({"items": items}))
+    sys.exit(0)
+
+if args[:2] == ["item", "view"]:
+    print(json.dumps({
+        "item": {
+            "id": "login-1",
+            "share_id": "s1",
+            "content": {
+                "title": "GitHub",
+                "content": {
+                    "Login": {
+                        "username": "octocat",
+                        "password": "correct-horse-battery-staple",
+                        "urls": ["https://github.com/login"],
+                        "totp_uri": "otpauth://totp/GitHub:octocat?secret=JBSWY3DPEHPK3PXP",
+                    }
+                },
+            },
+        }
+    }))
+    sys.exit(0)
+
+if args[:2] == ["item", "totp"]:
+    print(json.dumps({"totp": "123456"}))
+    sys.exit(0)
+
+if args[:3] == ["password", "generate", "random"]:
+    print(json.dumps({"password": "Generated!Test#Pass2026"}))
+    sys.exit(0)
+
+print(f"Error: unexpected args {args}", file=sys.stderr)
+sys.exit(1)

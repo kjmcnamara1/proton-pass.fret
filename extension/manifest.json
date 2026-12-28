@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Coccinel Proton Pass Companion",
+  "version": "0.1.0",
+  "description": "Iframe-aware login/card/TOTP autofill and WebAuthn passkey bridge for Coccinel via native messaging to pass-cli.",
+  "permissions": ["nativeMessaging", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["relay.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "fill-login": {
+      "suggested_key": { "default": "Ctrl+Shift+Y" },
+      "description": "Fill login for the current site"
+    },
+    "fill-card": {
+      "description": "Fill credit card fields in the current frame"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+name = "proton-pass"
+description = "Keyboard-driven Proton Pass integration for Coccinel (logins, 2FA/TOTP, credit cards, addresses, search, and password generation) via pass-cli"
+version = "0.1.0"
+entry = "plugin/proton-pass.lua"
+
+[permissions]
+spawn = true
+pages = ["*"]
+
+[[option]]
+name = "command"
+type = "path"
+description = "Path to the Proton Pass CLI binary (default: pass-cli)"
+
+[[option]]
+name = "auto_fill_single"
+type = "bool"
+description = "Automatically fill when exactly one login matches the current site"
+
+[[option]]
+name = "clear_clipboard_ms"
+type = "int"
+description = "Milliseconds before clearing copied secrets from the clipboard (default: 45000)"
