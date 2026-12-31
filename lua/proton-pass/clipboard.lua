@@ -4,10 +4,10 @@ local M = {}
 M.CLEAR_AFTER_MS = 45000
 
 local function tool()
-  if rt.which("wl-copy") and rt.which("wl-paste") then
+  if fret.which("wl-copy") and fret.which("wl-paste") then
     return { copy = { "wl-copy" }, paste = { "wl-paste", "--no-newline" }, clear = { "wl-copy", "--clear" } }
   end
-  if rt.which("xclip") then
+  if fret.which("xclip") then
     local copy = { "xclip", "-selection", "clipboard" }
     return { copy = copy, paste = { "xclip", "-selection", "clipboard", "-o" }, clear = copy }
   end
@@ -20,16 +20,16 @@ function M.copy(text, clear_after_ms, done, failed)
     return failed("no clipboard tool found; install wl-clipboard (Wayland) or xclip (X11)")
   end
   local delay = tonumber(clear_after_ms) or M.CLEAR_AFTER_MS
-  rt.spawn(t.copy, { stdin = text }, function(r)
+  fret.spawn(t.copy, { stdin = text }, function(r)
     if r.error or r.code ~= 0 then
       return failed("could not copy: " .. (r.error or r.stderr or ("status " .. tostring(r.code))))
     end
     done()
     if delay > 0 then
-      rt.defer(delay, function()
-        rt.spawn(t.paste, function(p)
+      fret.defer(delay, function()
+        fret.spawn(t.paste, function(p)
           if p.code == 0 and p.stdout == text then
-            rt.spawn(t.clear, { stdin = "" }, function() end)
+            fret.spawn(t.clear, { stdin = "" }, function() end)
           end
         end)
       end)

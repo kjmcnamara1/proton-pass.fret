@@ -218,14 +218,14 @@ local FILL_JS = [[
 
 function M.login_script(username, password, submit)
   return LOGIN_JS:format(
-    rt.json.encode(username or ""),
-    rt.json.encode(password or ""),
+    fret.json.encode(username or ""),
+    fret.json.encode(password or ""),
     submit and "true" or "false"
   )
 end
 
 function M.totp_script(code)
-  return TOTP_JS:format(rt.json.encode(code or ""))
+  return TOTP_JS:format(fret.json.encode(code or ""))
 end
 
 function M.script(kind, values)
@@ -234,34 +234,34 @@ function M.script(kind, values)
     patterns[i] = { p[1], p[2] }
   end
   return (FILL_JS:gsub("%%s, %%s", function()
-    return rt.json.encode(values) .. ", " .. rt.json.encode(patterns)
+    return fret.json.encode(values) .. ", " .. fret.json.encode(patterns)
   end))
 end
 
 function M.fill_login(username, password, submit, done)
-  if rt.page.eval then
+  if fret.page.eval then
     local code = M.login_script(username, password, submit)
-    rt.page.eval(code, function(count, err)
+    fret.page.eval(code, function(count, err)
       if type(count) == "number" and count > 0 then
         return done(count)
       end
-      if rt.page.fill_login then
-        rt.page.fill_login({ username = username, password = password, submit = submit == true })
+      if fret.page.fill_login then
+        fret.page.fill_login({ username = username, password = password, submit = submit == true })
         return done(nil, err)
       end
       done(0, err)
     end, { frame = "focused" })
   else
-    rt.page.fill_login({ username = username, password = password, submit = submit == true })
+    fret.page.fill_login({ username = username, password = password, submit = submit == true })
     done(nil)
   end
 end
 
 function M.fill_totp(code, done)
-  if not rt.page.eval then
+  if not fret.page.eval then
     return done(false)
   end
-  rt.page.eval(M.totp_script(code), function(ok)
+  fret.page.eval(M.totp_script(code), function(ok)
     done(ok == true)
   end, { frame = "focused" })
 end
@@ -283,13 +283,13 @@ function M.entries(cmd, kind, cb)
 end
 
 function M.fill(kind, values, done, failed)
-  if not rt.page.eval then
-    return failed("rt.page.eval is unavailable in this browser build")
+  if not fret.page.eval then
+    return failed("fret.page.eval is unavailable in this browser build")
   end
   local code = M.script(kind, values)
-  rt.page.eval(code, function(count, err)
+  fret.page.eval(code, function(count, err)
     if count ~= nil then return done(count) end
-    rt.page.eval(code, function(n, err2)
+    fret.page.eval(code, function(n, err2)
       if n ~= nil then return done(n) end
       failed(err2 or err or "could not reach the page")
     end)

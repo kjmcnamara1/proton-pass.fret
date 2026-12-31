@@ -24,14 +24,14 @@ function M.run(cmd, args, done, failed)
   for _, a in ipairs(args) do
     argv[#argv + 1] = a
   end
-  rt.spawn(argv, { env = { NO_COLOR = "1" } }, function(r)
+  fret.spawn(argv, { env = { NO_COLOR = "1" } }, function(r)
     if r.error then
       return failed("could not run " .. cmd .. ": " .. r.error)
     end
     if r.code ~= 0 then
       return failed(cmd .. ": " .. (reason(r.stderr) or ("exited with status " .. tostring(r.code))))
     end
-    local ok, value = pcall(rt.json.decode, r.stdout)
+    local ok, value = pcall(fret.json.decode, r.stdout)
     if not ok or type(value) ~= "table" then
       return failed(cmd .. " did not return valid JSON")
     end

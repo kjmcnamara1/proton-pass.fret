@@ -20,7 +20,7 @@ local function json_encode(v)
   return "null"
 end
 
--- Stub `rt` runtime for tests, capturing calls and delegating spawn to fake-pass-cli via io.popen.
+-- Stub `fret` runtime for tests, capturing calls and delegating spawn to fake-pass-cli via io.popen.
 local notices = {}
 local typed = {}
 local evals = {}
@@ -28,7 +28,7 @@ local commands = {}
 local keymaps = {}
 local select_queue = {}
 
-_G.rt = {
+_G.fret = {
   url = function() return "https://github.com/login" end,
   notify = function(msg, level) notices[#notices + 1] = { msg = msg, level = level or "info" } end,
   command = function(name, fn) commands[name] = fn end,
@@ -145,11 +145,11 @@ end
 commands["pass-sync"]()
 assert(pp._state.index and #pp._state.index == 4)
 
--- 5. Fill login uses rt.page.eval with matched GitHub login
+-- 5. Fill login uses fret.page.eval with matched GitHub login
 commands["pass-fill"]()
 assert(#evals == 1 and evals[1]:find("correct%-horse%-battery%-staple"), "login eval did not fill password")
 
--- 6. TOTP fills via rt.page.eval
+-- 6. TOTP fills via fret.page.eval
 commands["pass-totp"]()
 assert(#evals == 2 and evals[2]:find("123456"), "totp eval did not fill code")
 

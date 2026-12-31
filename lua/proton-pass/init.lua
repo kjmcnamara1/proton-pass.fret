@@ -36,11 +36,11 @@ local function clear_ms()
 end
 
 local function say(message)
-  rt.notify("proton-pass: " .. message)
+  fret.notify("proton-pass: " .. message)
 end
 
 local function fail(message)
-  rt.notify("proton-pass: " .. message, "error")
+  fret.notify("proton-pass: " .. message, "error")
 end
 
 local function copy_secret(text, what)
@@ -65,7 +65,7 @@ local function pick(items, prompt, format, cb, auto_single)
   for i = 1, math.min(#items, 35) do
     shown[i] = items[i]
   end
-  rt.ui.select(shown, { prompt = prompt, format = format }, function(choice)
+  fret.ui.select(shown, { prompt = prompt, format = format }, function(choice)
     if choice then
       cb(choice)
     end
@@ -224,7 +224,7 @@ end
 
 -- Fills a matched login for the current site.
 function M.fill()
-  local url = rt.url()
+  local url = fret.url()
   local host = site.host(url)
   if not host then
     return fail("this page has no host to match logins against")
@@ -233,7 +233,7 @@ function M.fill()
     if not all then
       return fail(err)
     end
-    if site.host(rt.url()) ~= host then
+    if site.host(fret.url()) ~= host then
       return
     end
     local found = matched_logins(all, host)
@@ -242,7 +242,7 @@ function M.fill()
     end
     local auto_single = state.config.auto_fill_single ~= false
     pick(found, "Proton Pass: " .. host, login_label, function(login)
-      if site.host(rt.url()) ~= host then
+      if site.host(fret.url()) ~= host then
         return fail("tab left " .. host .. "; cancelled fill")
       end
       forms.fill_login(login.username, login.password, false, function(count)
@@ -260,7 +260,7 @@ end
 
 -- Types only the username or password for the current site into the focused input.
 function M.type_field(which)
-  local host = site.host(rt.url())
+  local host = site.host(fret.url())
   if not host then
     return fail("this page has no host to match logins against")
   end
@@ -277,7 +277,7 @@ function M.type_field(which)
       if not value or value == "" then
         return fail(login.title .. " has no " .. which)
       end
-      rt.page.type(value)
+      fret.page.type(value)
       say(("typed %s"):format(which))
     end, true)
   end)
@@ -285,7 +285,7 @@ end
 
 -- Fills the current site's 2FA/TOTP code into the focused or OTP input, or copies it.
 function M.totp()
-  local host = site.host(rt.url())
+  local host = site.host(fret.url())
   if not host then
     return fail("this page has no host to find a 2FA code for")
   end
@@ -293,7 +293,7 @@ function M.totp()
     if not all then
       return fail(err)
     end
-    if site.host(rt.url()) ~= host then
+    if site.host(fret.url()) ~= host then
       return
     end
     local found = {}
@@ -307,7 +307,7 @@ function M.totp()
     end
     pick(found, "2FA code for " .. host, login_label, function(login)
       cli.totp(cmd_name(), login.item, function(code)
-        if site.host(rt.url()) ~= host then
+        if site.host(fret.url()) ~= host then
           return fail("tab left " .. host .. "; cancelled 2FA fill")
         end
         forms.fill_totp(code, function(filled)
@@ -344,7 +344,7 @@ function M.fill_kind(kind)
           end
           table.sort(field_items, function(a, b) return a.key < b.key end)
           pick(field_items, "No empty fields — type/copy field:", function(f) return f.key end, function(f)
-            rt.page.type(f.value)
+            fret.page.type(f.value)
             say("typed " .. f.key)
           end, false)
         else
@@ -358,7 +358,7 @@ end
 local function act_on_item(entry, full_item)
   local variant, title, content = cli.inspect_item(full_item)
   local actions = {}
-  local host = site.host(rt.url())
+  local host = site.host(fret.url())
 
   if variant == "Login" then
     local login = login_of(full_item)
@@ -375,11 +375,11 @@ local function act_on_item(entry, full_item)
       end
       if login.username ~= "" then
         actions[#actions + 1] = { "Copy username", function() copy_secret(login.username, "username") end }
-        actions[#actions + 1] = { "Type username", function() rt.page.type(login.username) end }
+        actions[#actions + 1] = { "Type username", function() fret.page.type(login.username) end }
       end
       if login.password ~= "" then
         actions[#actions + 1] = { "Copy password", function() copy_secret(login.password, "password") end }
-        actions[#actions + 1] = { "Type password", function() rt.page.type(login.password) end }
+        actions[#actions + 1] = { "Type password", function() fret.page.type(login.password) end }
       end
       if login.totp then
         actions[#actions + 1] = {
@@ -401,7 +401,7 @@ local function act_on_item(entry, full_item)
       end
       for _, saved in ipairs(login.urls) do
         if site.host(saved) then
-          actions[#actions + 1] = { "Open " .. saved, function() rt.open(saved, "tab") end }
+          actions[#actions + 1] = { "Open " .. saved, function() fret.open(saved, "tab") end }
           break
         end
       end
@@ -453,7 +453,7 @@ function M.search(query)
         found[#found + 1] = entry
       end
     end
-    local host = site.host(rt.url())
+    local host = site.host(fret.url())
     table.sort(found, function(a, b)
       if host then
         local sa = site.best_score(a.urls, host)
@@ -490,7 +490,7 @@ function M.search(query)
   if query and query:match("%S") then
     return run(query)
   end
-  rt.ui.input({ prompt = "Search Proton Pass" }, function(q)
+  fret.ui.input({ prompt = "Search Proton Pass" }, function(q)
     if q ~= nil then
       run(q)
     end
@@ -501,23 +501,23 @@ end
 function M.generate(length)
   cli.generate_password(cmd_name(), length, function(pw)
     copy_secret(pw, "generated password")
-    if rt.page.type then
-      rt.page.type(pw)
+    if fret.page.type then
+      fret.page.type(pw)
     end
   end, fail)
 end
 
 function M.setup(opts)
   state.config = opts or {}
-  rt.command("pass-fill", M.fill, { desc = "Fill login for the current site from Proton Pass" })
-  rt.command("pass-search", function(args) M.search(args) end, { desc = "Search all Proton Pass vaults" })
-  rt.command("pass-totp", M.totp, { desc = "Fill (or copy) 2FA/TOTP code for the current site" })
-  rt.command("pass-card", function() M.fill_kind("card") end, { desc = "Fill a credit card from Proton Pass" })
-  rt.command("pass-address", function() M.fill_kind("identity") end, { desc = "Fill an address from Proton Pass" })
-  rt.command("pass-username", function() M.type_field("username") end, { desc = "Type username for the current site" })
-  rt.command("pass-password", function() M.type_field("password") end, { desc = "Type password for the current site" })
-  rt.command("pass-generate", function(args) M.generate(args) end, { desc = "Generate, copy, and type a password" })
-  rt.command("pass-sync", function() M.sync() end, { desc = "Refresh Proton Pass metadata index" })
+  fret.command("pass-fill", M.fill, { desc = "Fill login for the current site from Proton Pass" })
+  fret.command("pass-search", function(args) M.search(args) end, { desc = "Search all Proton Pass vaults" })
+  fret.command("pass-totp", M.totp, { desc = "Fill (or copy) 2FA/TOTP code for the current site" })
+  fret.command("pass-card", function() M.fill_kind("card") end, { desc = "Fill a credit card from Proton Pass" })
+  fret.command("pass-address", function() M.fill_kind("identity") end, { desc = "Fill an address from Proton Pass" })
+  fret.command("pass-username", function() M.type_field("username") end, { desc = "Type username for the current site" })
+  fret.command("pass-password", function() M.type_field("password") end, { desc = "Type password for the current site" })
+  fret.command("pass-generate", function(args) M.generate(args) end, { desc = "Generate, copy, and type a password" })
+  fret.command("pass-sync", function() M.sync() end, { desc = "Refresh Proton Pass metadata index" })
 
   local keys = state.config.keys
   if keys == nil then
@@ -537,7 +537,7 @@ function M.setup(opts)
     }
     for name, lhs in pairs(keys) do
       if map[name] and lhs then
-        rt.keymap.set("normal", lhs, map[name][1], { desc = map[name][2] })
+        fret.keymap.set("normal", lhs, map[name][1], { desc = map[name][2] })
       end
     end
   end

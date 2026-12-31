@@ -43,8 +43,8 @@ require("proton-pass").setup({
 
 ### How autofill works
 
-- Uses Fret's `rt.page.eval` (wired over Ladybird's DevTools protocol without opening the inspector panel) with native `HTMLInputElement`/`HTMLSelectElement` value setters so React/Vue controlled inputs update properly.
-- Login autofill falls back automatically to `rt.page.fill_login` (Ladybird's accessibility tree) if no DOM input matches.
+- Uses Fret's `fret.page.eval` (wired over Ladybird's DevTools protocol without opening the inspector panel) with native `HTMLInputElement`/`HTMLSelectElement` value setters so React/Vue controlled inputs update properly.
+- Login autofill falls back automatically to `fret.page.fill_login` (Ladybird's accessibility tree) if no DOM input matches.
 - Credit cards and addresses match `autocomplete` attributes first, then `name`/`id`/`placeholder`/`aria-label`/label text, and only fill empty fields (plus `<select>` dropdowns).
 
 ## Optional Companion MV3 Extension & Native Host
