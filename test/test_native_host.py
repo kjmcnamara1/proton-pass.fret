@@ -6,7 +6,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "native-host"))
-import coccinel_pass_host as host  # noqa: E402
+import fret_pass_host as host  # noqa: E402
 
 FAKE_CLI = os.path.join(os.path.dirname(__file__), "bin", "fake-pass-cli")
 
@@ -37,4 +37,4 @@ assert totp["ok"] is True and totp["data"]["totp"] == "123456"
 bad = host.handle_message({"type": "unknown"})
 assert bad["ok"] is False
 
-print("ALL coccinel-proton-pass native host tests passed!")
+print("ALL proton-pass.fret native host tests passed!")

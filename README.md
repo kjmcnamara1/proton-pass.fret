@@ -1,6 +1,6 @@
-# coccinel-proton-pass
+# proton-pass.fret
 
-Keyboard-driven [Proton Pass](https://proton.me/pass) integration for Coccinel, backed by the official [`pass-cli`](https://protonpass.github.io/pass-cli/).
+Keyboard-driven [Proton Pass](https://proton.me/pass) integration for Fret, backed by the official [`pass-cli`](https://protonpass.github.io/pass-cli/).
 
 It gives you login autofill, 2FA/TOTP codes, credit card & address autofill, password generation, and full-vault search without touching the mouse. Decrypted secrets stay in memory only and are never written to disk; clipboard copies auto-clear after 45 seconds if unchanged.
 
@@ -12,9 +12,9 @@ It gives you login autofill, 2FA/TOTP codes, credit card & address autofill, pas
    ```
 2. Optional: `wl-clipboard` (Wayland) or `xclip` (X11) for copying secrets from search or 2FA fallback.
 
-## Install in Coccinel
+## Install in Fret
 
-Add this repo as a plugin (or symlink it into `~/.config/coccinel/plugins/proton-pass`) and call `setup()` in `~/.config/coccinel/config.lua`:
+Add this repo as a plugin (or symlink it into `~/.config/fret/plugins/proton-pass`) and call `setup()` in `~/.config/fret/config.lua`:
 
 ```lua
 require("proton-pass").setup({
@@ -43,16 +43,16 @@ require("proton-pass").setup({
 
 ### How autofill works
 
-- Uses Coccinel's `rt.page.eval` (wired over Ladybird's DevTools protocol without opening the inspector panel) with native `HTMLInputElement`/`HTMLSelectElement` value setters so React/Vue controlled inputs update properly.
+- Uses Fret's `rt.page.eval` (wired over Ladybird's DevTools protocol without opening the inspector panel) with native `HTMLInputElement`/`HTMLSelectElement` value setters so React/Vue controlled inputs update properly.
 - Login autofill falls back automatically to `rt.page.fill_login` (Ladybird's accessibility tree) if no DOM input matches.
 - Credit cards and addresses match `autocomplete` attributes first, then `name`/`id`/`placeholder`/`aria-label`/label text, and only fill empty fields (plus `<select>` dropdowns).
 
 ## Optional Companion MV3 Extension & Native Host
 
 - `extension/` provides an MV3 companion (`manifest.json`, `background.js`, `relay.js`, `content.js`) that runs a `MAIN`-world script at `document_start` across all frames to hook `navigator.credentials.create`/`get` (WebAuthn/passkeys) and apply iframe-aware autofill.
-- `native-host/coccinel_pass_host.py` bridges WebExtension native messaging (`com.coccinel.proton_pass`) to `pass-cli`.
+- `native-host/fret_pass_host.py` bridges WebExtension native messaging (`com.fret.proton_pass`) to `pass-cli`.
 - **Passkeys caveat:** `pass-cli` does not currently expose raw private-key signing for passkeys, so the host cleanly responds with `{ ok: false, fallback: true }` and lets the browser's built-in WebAuthn proceed.
-- To enable the companion extension, point `extensions.paths` in Coccinel settings at `extension/` and install `native-host/com.coccinel.proton_pass.json.template` (with absolute path and extension ID) into your native messaging hosts directory.
+- To enable the companion extension, point `extensions.paths` in Fret settings at `extension/` and install `native-host/com.fret.proton_pass.json.template` (with absolute path and extension ID) into your native messaging hosts directory.
 
 ## Tests
 

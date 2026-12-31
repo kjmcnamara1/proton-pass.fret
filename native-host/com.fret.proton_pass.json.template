@@ -1,0 +1,9 @@
+{
+  "name": "com.fret.proton_pass",
+  "description": "Fret Proton Pass native messaging host (pass-cli bridge)",
+  "path": "/ABSOLUTE/PATH/TO/proton-pass.fret/native-host/fret_pass_host.py",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://REPLACE_WITH_EXTENSION_ID/"
+  ]
+}

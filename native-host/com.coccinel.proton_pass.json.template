@@ -1,9 +1,0 @@
-{
-  "name": "com.coccinel.proton_pass",
-  "description": "Coccinel Proton Pass native messaging host (pass-cli bridge)",
-  "path": "/ABSOLUTE/PATH/TO/coccinel-proton-pass/native-host/coccinel_pass_host.py",
-  "type": "stdio",
-  "allowed_origins": [
-    "chrome-extension://REPLACE_WITH_EXTENSION_ID/"
-  ]
-}

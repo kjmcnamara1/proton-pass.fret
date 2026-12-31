@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Coccinel Proton Pass Companion",
+  "name": "Fret Proton Pass Companion",
   "version": "0.1.0",
-  "description": "Iframe-aware login/card/TOTP autofill and WebAuthn passkey bridge for Coccinel via native messaging to pass-cli.",
+  "description": "Iframe-aware login/card/TOTP autofill and WebAuthn passkey bridge for Fret via native messaging to pass-cli.",
   "permissions": ["nativeMessaging", "activeTab"],
   "background": {
     "scripts": ["background.js"]

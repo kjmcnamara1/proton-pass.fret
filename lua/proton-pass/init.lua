@@ -1,4 +1,4 @@
--- Keyboard-driven Proton Pass plugin for Coccinel, backed by `pass-cli`.
+-- Keyboard-driven Proton Pass plugin for Fret, backed by `pass-cli`.
 -- Supports logins, 2FA/TOTP, credit cards, identities/addresses, full vault search,
 -- single-field typing (username/password), and password generation.
 -- Decrypted secrets stay in memory only and are never written to disk.

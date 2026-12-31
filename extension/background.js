@@ -1,5 +1,5 @@
 // Background service worker bridging the content script and the native host (`pass-cli`).
-const HOST_NAME = "com.coccinel.proton_pass";
+const HOST_NAME = "com.fret.proton_pass";
 
 function askHost(message) {
   return new Promise((resolve) => {

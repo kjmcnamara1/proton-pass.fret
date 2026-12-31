@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native messaging host bridging Coccinel's companion WebExtension to `pass-cli`.
+"""Native messaging host bridging Fret's companion WebExtension to `pass-cli`.
 
 Uses standard WebExtension 32-bit little-endian length-prefixed JSON over stdin/stdout.
 """
@@ -33,7 +33,7 @@ def write_message(payload: dict[str, Any], stream=None) -> None:
 
 
 def run_pass_cli(args: list[str], pass_cli: str | None = None) -> dict[str, Any]:
-    cmd = [pass_cli or os.environ.get("COCCINEL_PASS_CLI", "pass-cli"), *args]
+    cmd = [pass_cli or os.environ.get("FRET_PASS_CLI", "pass-cli"), *args]
     env = {**os.environ, "NO_COLOR": "1"}
     proc = subprocess.run(cmd, capture_output=True, text=True, env=env, check=False)
     if proc.returncode != 0:

@@ -1,5 +1,5 @@
 name = "proton-pass"
-description = "Keyboard-driven Proton Pass integration for Coccinel (logins, 2FA/TOTP, credit cards, addresses, search, and password generation) via pass-cli"
+description = "Keyboard-driven Proton Pass integration for Fret (logins, 2FA/TOTP, credit cards, addresses, search, and password generation) via pass-cli"
 version = "0.1.0"
 entry = "plugin/proton-pass.lua"
 

@@ -1,4 +1,4 @@
--- Pure Lua unit tests for coccinel-proton-pass (run with: lua test/test_plugin.lua).
+-- Pure Lua unit tests for proton-pass.fret (run with: lua test/test_plugin.lua).
 package.path = "./lua/?.lua;./lua/?/init.lua;" .. package.path
 
 local function json_encode(v)
@@ -170,4 +170,4 @@ select_queue = { 1, 2 }
 commands["pass-search"]("github")
 assert(notices[#notices].msg:find("filled") or notices[#notices].msg:find("copied"), "search action did not run")
 
-print("ALL coccinel-proton-pass Lua tests passed!")
+print("ALL proton-pass.fret Lua tests passed!")

@@ -37,10 +37,10 @@
 
     const requestBridge = (type, publicKey) =>
       new Promise((resolve) => {
-        window.postMessage({ source: "coccinel-proton-pass", type, publicKey }, "*");
+        window.postMessage({ source: "fret-proton-pass", type, publicKey }, "*");
         const timer = setTimeout(() => resolve({ ok: false, fallback: true }), 1500);
         const onReply = (event) => {
-          if (event.data?.source === "coccinel-proton-pass-reply" && event.data?.replyTo === type) {
+          if (event.data?.source === "fret-proton-pass-reply" && event.data?.replyTo === type) {
             clearTimeout(timer);
             window.removeEventListener("message", onReply);
             resolve(event.data.payload || { ok: false, fallback: true });
@@ -71,10 +71,10 @@
   }
 
   window.addEventListener("message", (event) => {
-    if (event.source === window && event.data?.source === "coccinel-proton-pass-fill" && event.data.values) {
+    if (event.source === window && event.data?.source === "fret-proton-pass-fill" && event.data.values) {
       applyCardValues(event.data.values);
     }
   });
 
-  window.__coccinelProtonPassFillCard = applyCardValues;
+  window.__fretProtonPassFillCard = applyCardValues;
 })();
